@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<script>document.documentElement.classList.add("js");</script>
+<title>Manna Nasser — Personal Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@600;700;800;900&family=Readex+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060d14; --bg2:#0a1622; --panel:#0b1a26; --panel2:#0e2233;
+    --line:rgba(148,197,220,.14); --line-strong:rgba(148,197,220,.28);
+    --ink:#eef6f8; --muted:#9db4c0; --faint:#6b8494;
+    --mint:#2ee6a8; --mint-dim:rgba(46,230,168,.12);
+    --gold:#e8b44a; --gold-dim:rgba(232,180,74,.12);
+    --radius:18px;
+    --font:"Plus Jakarta Sans",system-ui,sans-serif;
+    --font-head:"Plus Jakarta Sans",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  html[lang="ar"]{
+    --font:"Readex Pro",system-ui,sans-serif;
+    --font-head:"Cairo","Readex Pro",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+    line-height:1.7;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  html[lang="ar"] body{line-height:1.9}
+  h1,h2,h3,.brand,.btn,.cta,.stat .num{font-family:var(--font-head)}
+  html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0}
+  ::selection{background:var(--mint);color:#04241a}
+  a{color:inherit;text-decoration:none}
+  button,[role="button"]{min-height:2.25rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .mono{font-family:var(--mono);direction:ltr;unicode-bidi:embed}
+
+  /* ---------- scroll progress ---------- */
+  #progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--gold),var(--mint));
+    box-shadow:0 0 12px rgba(46,230,168,.65)}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(6,13,20,.78);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:22px;height:66px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem;white-space:nowrap}
+  .brand .mark{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#10301f,#0a1f2b);border:1px solid rgba(46,230,168,.45);
+    color:var(--mint);font-family:var(--mono);font-weight:700;font-size:.8rem;direction:ltr;
+    box-shadow:0 0 0 0 rgba(46,230,168,.0);transition:box-shadow .35s,transform .35s}
+  .brand:hover .mark{box-shadow:0 0 22px rgba(46,230,168,.45);transform:rotate(-6deg) scale(1.05)}
+  .brand small{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;
+    color:var(--mint);font-weight:500;direction:ltr;text-align:start}
+  html[dir="rtl"] .brand small{text-align:right}
+  .nav nav{display:flex;gap:24px;margin-inline-start:auto}
+  .nav nav a{color:var(--muted);font-weight:600;font-size:.95rem;position:relative;padding:6px 2px;transition:color .25s}
+  .nav nav a::after{content:"";position:absolute;bottom:0;inset-inline-start:0;height:2px;width:0;
+    background:var(--gold);border-radius:2px;transition:width .35s cubic-bezier(.65,0,.35,1)}
+  .nav nav a:hover,.nav nav a.active{color:var(--ink)}
+  .nav nav a:hover::after,.nav nav a.active::after{width:100%}
+  .lang-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    background:rgba(46,230,168,.08);color:var(--mint);border:1px solid rgba(46,230,168,.45);
+    font-family:var(--font-head);font-weight:800;font-size:.92rem;padding:8px 16px;border-radius:99px;
+    transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+  .lang-btn:hover{transform:translateY(-2px);background:rgba(46,230,168,.16);
+    box-shadow:0 10px 24px rgba(46,230,168,.25)}
+  .lang-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+  .cta{background:var(--gold);color:#241a04;font-weight:800;padding:9px 20px;border-radius:10px;
+    font-size:.92rem;transition:transform .25s,box-shadow .25s;white-space:nowrap}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(232,180,74,.35)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:74px 0 0;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(700px 420px at 82% -5%,rgba(46,230,168,.13),transparent 65%),
+      radial-gradient(640px 460px at 8% 30%,rgba(232,180,74,.08),transparent 65%),
+      linear-gradient(rgba(148,197,220,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(148,197,220,.055) 1px,transparent 1px);
+    background-size:auto,auto,54px 54px,54px 54px;
+    -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+  #spot{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(46,230,168,.10),transparent 65%);
+    transform:translate(-50%,-50%);transition:opacity .4s;opacity:0}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
+  .kicker{font-family:var(--mono);direction:ltr;text-align:left;color:var(--gold);
+    font-size:.82rem;letter-spacing:.04em;margin:0 0 18px}
+  html[dir="rtl"] .kicker{text-align:right}
+  .kicker .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);
+    margin-inline-end:8px;box-shadow:0 0 0 0 rgba(46,230,168,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.55)}70%{box-shadow:0 0 0 10px rgba(46,230,168,0)}100%{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+  h1{font-size:clamp(2.4rem,5.6vw,4.1rem);line-height:1.18;margin:0 0 22px;font-weight:800;letter-spacing:-.02em}
+  html[lang="ar"] h1{line-height:1.35}
+  h1 .accent{color:var(--mint);position:relative;white-space:nowrap}
+  h1 .accent::after{content:"";position:absolute;inset-inline-start:0;bottom:6px;height:10px;width:100%;
+    background:rgba(46,230,168,.16);border-radius:4px;z-index:-1;transform:scaleX(0);
+    animation:underline 1s .9s cubic-bezier(.65,0,.35,1) forwards}
+  html[dir="ltr"] h1 .accent::after{transform-origin:left}
+  html[dir="rtl"] h1 .accent::after{transform-origin:right}
+  @keyframes underline{to{transform:scaleX(1)}}
+  .lede{color:var(--muted);font-size:1.13rem;max-width:35rem;margin:0 0 32px}
+  .lede b{color:var(--ink)}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:12px;
+    font-weight:800;font-size:.98rem;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}
+  .btn .arr{transition:transform .25s}
+  html[dir="ltr"] .btn:hover .arr{transform:translateX(4px)}
+  html[dir="rtl"] .btn:hover .arr{transform:translateX(-4px)}
+  .btn-mint{background:var(--mint);color:#04241a}
+  .btn-mint:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(46,230,168,.38)}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--ink);background:rgba(11,26,38,.5)}
+  .btn-ghost:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .socials{display:flex;gap:10px;margin-top:30px}
+  .socials a{width:42px;height:42px;border:1px solid var(--line-strong);border-radius:11px;
+    display:grid;place-items:center;color:var(--muted);transition:all .28s}
+  .socials a:hover{color:var(--mint);border-color:rgba(46,230,168,.6);transform:translateY(-3px);
+    box-shadow:0 10px 22px rgba(46,230,168,.18)}
+  .socials svg{width:18px;height:18px;fill:currentColor}
+
+  /* profile / terminal card */
+  .card-frame{position:relative}
+  .card-frame::before{content:"";position:absolute;inset:18px -18px -18px 18px;
+    border:1px solid rgba(232,180,74,.55);border-radius:var(--radius);pointer-events:none}
+  html[dir="ltr"] .card-frame::before{inset:18px 18px -18px -18px}
+  .profile-card{position:relative;background:linear-gradient(160deg,var(--panel2),var(--panel) 55%);
+    border:1px solid var(--line-strong);border-radius:var(--radius);padding:30px 30px 26px;
+    box-shadow:0 30px 70px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .profile-card:hover{transform:translateY(-6px)}
+  .pc-top{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+  .shield{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;
+    border:1px dashed rgba(46,230,168,.5);position:relative}
+  .shield::after{content:"";position:absolute;inset:-9px;border-radius:50%;
+    border:1px solid rgba(46,230,168,.16);animation:spinSlow 14s linear infinite;
+    border-top-color:rgba(46,230,168,.75)}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .shield svg{width:30px;height:30px;stroke:var(--mint);fill:none;stroke-width:1.8;
+    filter:drop-shadow(0 0 8px rgba(46,230,168,.55))}
+  .pc-top h2{margin:0;font-size:1.45rem;line-height:1.3}
+  .pc-top p{margin:2px 0 0;color:var(--mint);font-family:var(--mono);direction:ltr;text-align:left;
+    font-size:.72rem;letter-spacing:.14em}
+  html[dir="rtl"] .pc-top p{text-align:right}
+  .term{background:rgba(3,9,14,.72);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;font-family:var(--mono);direction:ltr;text-align:left;
+    font-size:.82rem;line-height:1.95;color:#c7dbe4;min-height:158px}
+  .term .p{color:var(--mint)} .term .g{color:var(--gold)} .term .c{color:var(--faint)}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--mint);vertical-align:-2px;
+    animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .pc-status{display:flex;align-items:center;gap:9px;margin-top:18px;color:var(--muted);font-size:.92rem}
+  .pc-status .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);
+    box-shadow:0 0 0 0 rgba(46,230,168,.6);animation:pulse 2.2s infinite;flex:none}
+
+  /* stats strip */
+  .stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:26px 24px;border-inline-start:1px solid var(--line);transition:background .3s}
+  .stat:first-child{border-inline-start:none}
+  .stat:hover{background:rgba(46,230,168,.045)}
+  .stat .num{font-size:1.9rem;font-weight:800;line-height:1.2;font-family:var(--mono);direction:ltr;text-align:left}
+  html[dir="rtl"] .stat .num{text-align:right}
+  .stat .num em{font-style:normal;color:var(--mint)}
+  .stat .lbl{color:var(--muted);font-size:.9rem;margin-top:2px}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0 8px;scroll-margin-top:80px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+  .sec-num{font-family:var(--mono);color:var(--gold);font-size:.9rem;direction:ltr}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:0;font-weight:800;line-height:1.3}
+  .sec-sub{color:var(--muted);max-width:42rem;margin:0 0 44px;font-size:1.05rem}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+  .about-grid h3{font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.45;margin:0;font-weight:800}
+  .about-grid h3 span{color:var(--mint)}
+  .about-body p{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
+  .about-body p b{color:var(--ink)}
+  .facts{margin-top:30px;border-top:1px solid var(--line)}
+  .fact{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 6px;
+    border-bottom:1px solid var(--line);transition:background .3s,padding-inline-start .3s}
+  .fact:hover{background:rgba(46,230,168,.04);padding-inline-start:14px}
+  .fact dt{color:var(--faint);font-weight:600}
+  .fact dd{margin:0;font-weight:500}
+  .fact dd .mono{color:var(--gold);font-size:.9em}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill{background:linear-gradient(165deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 22px;
+    position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+  .skill::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;
+    background:radial-gradient(340px 200px at 85% 0%,rgba(46,230,168,.14),transparent 65%)}
+  .skill:hover{transform:translateY(-6px);border-color:rgba(46,230,168,.5);
+    box-shadow:0 22px 44px rgba(0,0,0,.45),0 0 0 1px rgba(46,230,168,.12)}
+  .skill:hover::before{opacity:1}
+  .skill .idx{position:absolute;top:20px;inset-inline-end:22px;font-family:var(--mono);
+    color:var(--faint);font-size:.78rem;direction:ltr}
+  .skill .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--mint-dim);border:1px solid rgba(46,230,168,.3);margin-bottom:16px;position:relative}
+  .skill .icon svg{width:22px;height:22px;stroke:var(--mint);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .skill h3{margin:0 0 6px;font-size:1.16rem;position:relative}
+  .skill h3 .en{font-family:var(--mono);font-size:.7rem;color:var(--faint);direction:ltr;
+    display:block;font-weight:500;letter-spacing:.06em;margin-top:2px;text-align:left}
+  html[dir="rtl"] .skill h3 .en{text-align:right}
+  .skill p{margin:0 0 18px;color:var(--muted);font-size:.94rem;position:relative}
+  .bar{height:7px;border-radius:99px;background:rgba(148,197,220,.13);overflow:hidden;position:relative}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--gold),var(--mint));
+    box-shadow:0 0 12px rgba(46,230,168,.55);transition:width 1.3s cubic-bezier(.65,0,.35,1)}
+  .bar-meta{display:flex;justify-content:space-between;margin-top:9px;font-size:.82rem;color:var(--faint);position:relative}
+  .bar-meta b{color:var(--mint);font-family:var(--mono);direction:ltr}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{font-family:var(--mono);direction:ltr;font-size:.8rem;color:var(--muted);
+    border:1px solid var(--line-strong);border-radius:99px;padding:7px 16px;
+    transition:all .28s;background:rgba(11,26,38,.5)}
+  .chip:hover{color:var(--mint);border-color:rgba(46,230,168,.6);transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(0,0,0,.35)}
+
+  /* certificates */
+  .certs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .cert{display:flex;gap:20px;background:linear-gradient(165deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+  .cert::after{content:"";position:absolute;top:0;inset-inline-start:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .5s cubic-bezier(.65,0,.35,1)}
+  .cert:hover{transform:translateY(-6px);border-color:rgba(232,180,74,.5);
+    box-shadow:0 22px 44px rgba(0,0,0,.45)}
+  .cert:hover::after{width:100%}
+  .cert .badge{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
+    background:var(--gold-dim);border:1px solid rgba(232,180,74,.4)}
+  .cert .badge svg{width:27px;height:27px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .cert h3{margin:0 0 4px;font-size:1.13rem;line-height:1.5}
+  .cert .issuer{color:var(--gold);font-weight:700;font-size:.92rem}
+  .cert p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
+  .cert p b{color:var(--ink)}
+  .cert .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .tag{font-size:.76rem;font-weight:700;border-radius:99px;padding:3px 12px;
+    background:var(--mint-dim);color:var(--mint);border:1px solid rgba(46,230,168,.3)}
+  .tag.gold{background:var(--gold-dim);color:var(--gold);border-color:rgba(232,180,74,.35)}
+  .tag .mono{font-size:.95em}
+  .accred{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .accred .lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--faint);
+    text-transform:uppercase;margin-bottom:9px}
+  html[lang="ar"] .accred .lbl{font-family:var(--font-head);font-size:.8rem;letter-spacing:0;text-transform:none;font-weight:700}
+  .accred .row{display:flex;gap:8px;flex-wrap:wrap}
+  .accred .seal{font-family:var(--mono);direction:ltr;font-size:.74rem;font-weight:700;color:var(--gold);
+    border:1px solid rgba(232,180,74,.45);background:rgba(232,180,74,.07);
+    border-radius:9px;padding:5px 11px}
+  .accred .seal.mint{color:var(--mint);border-color:rgba(46,230,168,.45);background:rgba(46,230,168,.07)}
+
+  /* still learning banner */
+  .learning{margin-top:22px;display:flex;gap:20px;align-items:flex-start;
+    border:1px solid rgba(46,230,168,.4);border-radius:var(--radius);padding:28px 30px;
+    background:radial-gradient(520px 240px at 90% 0%,rgba(46,230,168,.13),transparent 65%),
+               linear-gradient(160deg,var(--panel2),var(--panel));
+    transition:transform .35s,box-shadow .35s}
+  .learning:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+  .learning .dot{width:12px;height:12px;border-radius:50%;background:var(--mint);flex:none;margin-top:10px;
+    box-shadow:0 0 0 0 rgba(46,230,168,.6);animation:pulse 2.2s infinite}
+  .learning h3{margin:0 0 6px;font-size:1.3rem}
+  .learning h3 span{color:var(--mint)}
+  .learning p{margin:0;color:var(--muted);font-size:.98rem;max-width:52rem}
+  .learning p b{color:var(--ink)}
+  .learning .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+  /* vision */
+  .vision-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  .vision-card{background:linear-gradient(165deg,var(--panel2),var(--panel));
+    border:1px solid rgba(46,230,168,.35);border-radius:var(--radius);padding:32px 30px;
+    position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+  .vision-card::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(420px 240px at 88% 0%,rgba(46,230,168,.14),transparent 65%)}
+  .vision-card.weak{border-color:rgba(232,180,74,.4)}
+  .vision-card.weak::before{background:radial-gradient(420px 240px at 88% 0%,rgba(232,180,74,.12),transparent 65%)}
+  .vision-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+  .vision-card .v-label{font-family:var(--mono);direction:ltr;text-align:left;font-size:.7rem;
+    letter-spacing:.2em;color:var(--mint);font-weight:700;margin-bottom:16px;position:relative}
+  html[dir="rtl"] .vision-card .v-label{text-align:right}
+  html[lang="ar"] .vision-card .v-label{font-family:var(--font-head);font-size:.85rem;letter-spacing:0}
+  .vision-card.weak .v-label{color:var(--gold)}
+  .vision-card h3{margin:0 0 12px;font-size:clamp(1.45rem,2.6vw,1.85rem);line-height:1.45;position:relative}
+  .vision-card h3 span{color:var(--mint)}
+  .vision-card.weak h3 span{color:var(--gold)}
+  .vision-card p{margin:0;color:var(--muted);font-size:1rem;position:relative}
+  .vision-card p b{color:var(--ink)}
+  .vision-card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;position:relative}
+
+  /* journey */
+  .journey{border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:70px 1fr 1.2fr;gap:26px;align-items:start;
+    padding:28px 8px;border-bottom:1px solid var(--line);transition:background .3s}
+  .step:hover{background:rgba(46,230,168,.035)}
+  .step .n{font-family:var(--mono);color:var(--gold);font-size:1rem;direction:ltr;text-align:left;padding-top:4px}
+  html[dir="rtl"] .step .n{text-align:right}
+  .step h3{margin:0;font-size:1.22rem}
+  .step h3 .en{display:block;font-family:var(--mono);direction:ltr;text-align:left;
+    font-size:.7rem;color:var(--faint);font-weight:500;letter-spacing:.08em;margin-top:3px}
+  html[dir="rtl"] .step h3 .en{text-align:right}
+  .step p{margin:0;color:var(--muted)}
+  .step p b{color:var(--ink)}
+
+  /* contact */
+  .contact-card{position:relative;overflow:hidden;border:1px solid rgba(46,230,168,.35);
+    border-radius:22px;padding:52px 48px;margin-bottom:90px;
+    background:radial-gradient(560px 300px at 88% 0%,rgba(46,230,168,.14),transparent 65%),
+               radial-gradient(480px 300px at 5% 110%,rgba(232,180,74,.10),transparent 65%),
+               linear-gradient(160deg,var(--panel2),var(--panel))}
+  .contact-card h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 12px;line-height:1.4}
+  .contact-card h2 span{color:var(--mint)}
+  .contact-card p{color:var(--muted);margin:0 0 30px;max-width:36rem;font-size:1.05rem}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot .mono{color:var(--muted);font-size:.8rem}
+
+  /* reveal */
+  .js .rv{opacity:0;transform:translateY(34px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+  .rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .skills-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr;gap:34px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-inline-start:none}
+    .stat{border-top:1px solid var(--line)}
+    .stat:nth-child(-n+2){border-top:none}
+    .step{grid-template-columns:52px 1fr}
+    .step p{grid-column:2}
+  }
+  @media (max-width:640px){
+    .nav nav{display:none}
+    .nav{gap:12px}
+    .nav .lang-btn{margin-inline-start:auto}
+    .cta{display:none}
+    .hero{padding-top:48px}
+    section{padding-top:70px}
+    .skills-grid,.certs,.vision-grid{grid-template-columns:1fr}
+    .fact{grid-template-columns:110px 1fr}
+    .contact-card{padding:38px 26px}
+    .card-frame::before{inset:14px -10px -14px 10px}
+    html[dir="ltr"] .card-frame::before{inset:14px 10px -14px -10px}
+    .term{font-size:.76rem}
+    .learning{padding:24px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="mark">MN</span>
+      <span><span data-i18n="brandName">Manna Nasser</span><small data-i18n="brandSub">مناع ناصر</small></span>
+    </a>
+    <nav id="mainNav">
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#skills" data-i18n="navSkills">Skills</a>
+      <a href="#certs" data-i18n="navCerts">Certificates</a>
+      <a href="#vision" data-i18n="navVision">Vision</a>
+      <a href="#journey" data-i18n="navJourney">Journey</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="التبديل إلى العربية">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+      <span id="langBtnText">العربية</span>
+    </button>
+    <a class="cta" href="#contact" data-i18n="navContact">Contact me</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div id="spot"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker rv in"><span class="dot"></span>whoami — manna_nasser · cyber security enthusiast</p>
+          <h1 class="rv in d1" data-i18n="heroTitle">Hi, I’m <span class="accent">Manna Nasser</span> Al-Ashi.</h1>
+          <p class="lede rv in d2" data-i18n="heroLede">A <b>high-school student</b> passionate about <b>cyber security</b>. I learn how systems are protected and build my path step by step — through virtual labs, <b>TryHackMe</b> challenges, and tools I write myself in <b>Python</b>, with the right mindset before any tool. I am still taking courses and developing myself in this field, continuously.</p>
+          <div class="btns rv in d3">
+            <a class="btn btn-mint" href="#about"><span data-i18n="heroBtn1">Get to know me</span> <span class="arr" data-i18n="arrow">→</span></a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/manna-nasser-817439231" target="_blank" rel="noopener" data-i18n="heroBtn2">My LinkedIn profile</a>
+          </div>
+          <div class="socials rv in d4">
+            <a href="https://www.linkedin.com/in/manna-nasser-817439231" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22V8.09zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.3c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H8.34V8.09z"/></svg>
+            </a>
+            <a href="https://github.com/Cipher-0CZ" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.4-1.5 3.4-1.2 3.4-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="card-frame rv in d2">
+          <div class="profile-card" id="profileCard">
+            <div class="pc-top">
+              <div class="shield">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7V5.6L12 3z"/><path d="M9 11.6l2.2 2.2L15.4 9.6"/></svg>
+              </div>
+              <div>
+                <h2 data-i18n="pcName">Manna Nasser Al-Ashi</h2>
+                <p>CYBER SECURITY · STUDENT</p>
+              </div>
+            </div>
+            <div class="term" id="term" aria-label="Terminal-style introduction"></div>
+            <div class="pc-status"><span class="dot"></span><span data-i18n="pcStatus">Currently learning: Ethical Hacking + the SOC path on TryHackMe — always enrolled, always improving</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats rv">
+        <div class="stat"><div class="num"><span data-count="4">0</span><em>+</em></div><div class="lbl" data-i18n="stat1">Certificates &amp; courses completed</div></div>
+        <div class="stat"><div class="num"><span data-count="39">0</span><em>h</em></div><div class="lbl" data-i18n="stat2">Hours in the Cyber Security Diploma</div></div>
+        <div class="stat"><div class="num"><span data-count="3">0</span></div><div class="lbl" data-i18n="stat3">Linux systems I work on</div></div>
+        <div class="stat"><div class="num"><span data-count="94">0</span><em>%</em></div><div class="lbl" data-i18n="stat4">My English score — earned at just 9 years old</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="sec-num">01</span><h2 data-i18n="aboutTitle">About me</h2></div>
+      <p class="sec-sub rv d1" data-i18n="aboutSub">A high-school student who started early, building his foundation in cyber security through hands-on learning — not just watching.</p>
+      <div class="about-grid">
+        <h3 class="rv" data-i18n="aboutHead">I don't start with tools.<br>I start with the <span>right mindset</span>:<br>understand, try, then protect.</h3>
+        <div class="about-body rv d1">
+          <p data-i18n="aboutP1">My interest in cyber security began with a simple question: <b>how are systems hacked, and how are they protected?</b> Since then I have been learning in a structured way — courses and certificates, virtual labs on <b>Linux Mint, Kali and Fedora</b>, and hands-on challenges on <b>TryHackMe</b> that I genuinely enjoy.</p>
+          <p data-i18n="aboutP2">I am currently studying <b>Ethical Hacking</b> and developing myself in networking, Python and penetration testing. I am <b>still taking courses and improving continuously</b> — this field is my passion, and my next goal is a strong foundation that leads to professional certifications like <b>CompTIA Security+</b> and a real career path in the field.</p>
+          <dl class="facts">
+            <div class="fact"><dt data-i18n="fact1k">Education</dt><dd data-i18n="fact1v">First year of high school (common year, tracks system) — Al-Laith bin Saad School</dd></div>
+            <div class="fact"><dt data-i18n="fact2k">Focus</dt><dd data-i18n="fact2v">Information security, network security, cryptography, penetration testing</dd></div>
+            <div class="fact"><dt data-i18n="fact3k">Lab setup</dt><dd data-i18n="fact3v"><span class="mono">Kali Linux · Linux Mint · Fedora</span> (virtual machines)</dd></div>
+            <div class="fact"><dt data-i18n="fact4k">Languages</dt><dd data-i18n="fact4v">Arabic (native) · English — scored <b>94%</b> in my English course at just <b>9 years old</b>, and still improving</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="sec-num">02</span><h2 data-i18n="skillsTitle">My skills</h2></div>
+      <p class="sec-sub rv d1" data-i18n="skillsSub">My honest self-assessment today — every skill is being worked on to rise. Scale of 4.</p>
+      <div class="skills-grid">
+        <article class="skill rv">
+          <span class="idx">01 / 06</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7V5.6L12 3z"/><path d="M9 11.6l2.2 2.2L15.4 9.6"/></svg></div>
+          <h3><span data-i18n="sk1t">Information Security</span><span class="en" data-i18n="sk1s">CORE FOUNDATION</span></h3>
+          <p data-i18n="sk1p">Protection fundamentals, risk management, and how secure systems are built from the first step.</p>
+          <div class="bar"><i data-w="75"></i></div>
+          <div class="bar-meta"><span data-i18n="level">Current level</span><b>3.0 / 4</b></div>
+        </article>
+        <article class="skill rv d1">
+          <span class="idx">02 / 06</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></div>
+          <h3><span data-i18n="sk2t">Cryptography</span><span class="en" data-i18n="sk2s">DATA PROTECTION</span></h3>
+          <p data-i18n="sk2p">How data is encrypted and protected in transit, and why unencrypted systems break.</p>
+          <div class="bar"><i data-w="62.5"></i></div>
+          <div class="bar-meta"><span data-i18n="level">Current level</span><b>2.5 / 4</b></div>
+        </article>
+        <article class="skill rv d2">
+          <span class="idx">03 / 06</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4v4.1M12 11.5L6.4 16.9M12 11.5l5.6 5.4"/></svg></div>
+          <h3><span data-i18n="sk3t">Network Security</span><span class="en" data-i18n="sk3s">NETWORKS &amp; TRAFFIC</span></h3>
+          <p data-i18n="sk3p">Understanding network traffic, proxies and VPNs, and how requests are intercepted and monitored.</p>
+          <div class="bar"><i data-w="50"></i></div>
+          <div class="bar-meta"><span data-i18n="level">Current level</span><b>2.0 / 4</b></div>
+        </article>
+        <article class="skill rv">
+          <span class="idx">04 / 06</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></div>
+          <h3><span data-i18n="sk4t">Python</span><span class="en" data-i18n="sk4s">AUTOMATION &amp; TOOLING</span></h3>
+          <p data-i18n="sk4p">I write my own tools, like a local network scanner I built to learn how tools work from the inside.</p>
+          <div class="bar"><i data-w="50"></i></div>
+          <div class="bar-meta"><span data-i18n="level">Current level</span><b>2.0 / 4</b></div>
+        </article>
+        <article class="skill rv d1">
+          <span class="idx">05 / 06</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8.5 11h5M11 8.5v5"/></svg></div>
+          <h3><span data-i18n="sk5t">Penetration Testing</span><span class="en" data-i18n="sk5s">ETHICAL HACKING · IN TRAINING</span></h3>
+          <p data-i18n="sk5p">Studying it now in an Ethical Hacking course, practising only in safe, authorised environments.</p>
+          <div class="bar"><i data-w="37.5"></i></div>
+          <div class="bar-meta"><span data-i18n="level">Current level</span><b>1.5 / 4</b></div>
+        </article>
+        <article class="skill rv d2">
+          <span class="idx">06 / 06</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3.5 3L7 15M13 15h4.5"/></svg></div>
+          <h3><span data-i18n="sk6t">Linux &amp; Labs</span><span class="en" data-i18n="sk6s">LINUX · TRYHACKME</span></h3>
+          <p data-i18n="sk6p">I work on Kali, Mint and Fedora as virtual machines, and solve TryHackMe challenges continuously.</p>
+          <div class="bar"><i data-w="62.5"></i></div>
+          <div class="bar-meta"><span data-i18n="sk6m">Continuous hands-on practice</span><b>THM</b></div>
+        </article>
+      </div>
+      <div class="tools rv">
+        <span class="chip">Kali Linux</span><span class="chip">Linux Mint</span><span class="chip">Fedora</span>
+        <span class="chip">TryHackMe</span><span class="chip">Burp Suite</span><span class="chip">Python</span>
+        <span class="chip">VirtualBox</span><span class="chip">VMware</span><span class="chip">GitHub</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTS -->
+  <section id="certs">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="sec-num">03</span><h2 data-i18n="certsTitle">Certificates &amp; courses</h2></div>
+      <p class="sec-sub rv d1" data-i18n="certsSub">What I have earned so far, with their accreditations — and the list keeps growing, because I am still taking courses and developing myself in this field without stopping.</p>
+      <div class="certs">
+        <article class="cert rv">
+          <div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5L7 21l5-2.6L17 21l-1.8-7.5"/></svg></div>
+          <div>
+            <h3 data-i18n="c1t">Cyber Security Diploma</h3>
+            <div class="issuer">E3mel Business Academy</div>
+            <p data-i18n="c1p">A complete <b>39-hour</b> diploma programme in cyber security, held from <b>26 December 2025 to 25 February 2026</b>. I completed the programme and <b>successfully passed the certification assessment</b>.</p>
+            <div class="meta">
+              <span class="tag"><span class="mono">39h</span></span>
+              <span class="tag gold" data-i18n="c1tag">Diploma certificate</span>
+              <span class="tag"><span class="mono">ID: CSD0341</span></span>
+            </div>
+            <div class="accred">
+              <div class="lbl" data-i18n="accredLbl">Accreditations</div>
+              <div class="row">
+                <span class="seal mint">CPD CERTIFIED · UK</span>
+                <span class="seal">ISO 21001:2018</span>
+                <span class="seal">IFTDO</span>
+              </div>
+              <p data-i18n="c1a">The training programme is certified by <b>The CPD Certification Service (UK)</b>, and the certificate carries the <b>ISO 21001:2018</b> and <b>IFTDO</b> marks.</p>
+            </div>
+          </div>
+        </article>
+        <article class="cert rv d1">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 4L2.5 8.5 12 13l9.5-4.5L12 4z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2M21.5 8.5V15"/></svg></div>
+          <div>
+            <h3 data-i18n="c2t">Cyber Security Course</h3>
+            <div class="issuer">Entrepreneurship &amp; Business University</div>
+            <p data-i18n="c2p">Awarded on <b>10 October 2025</b> upon the recommendation and approval of the university president, with the university seal affixed in <b>Delaware State</b> — a foundation course in cyber security concepts and applications.</p>
+            <div class="meta">
+              <span class="tag gold" data-i18n="certTag">Certificate</span>
+              <span class="tag"><span class="mono">Serial: CCS0266</span></span>
+              <span class="tag"><span class="mono">Delaware, USA</span></span>
+            </div>
+          </div>
+        </article>
+        <article class="cert rv">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7V5.6L12 3z"/><path d="M9.5 12h5M12 9.5v5"/></svg></div>
+          <div>
+            <h3 data-i18n="c3t">CompTIA CySA+ Analyst Skills Training</h3>
+            <div class="issuer" data-i18n="c3i">EduMeter — Learning Measurement Center for Training &amp; Consulting</div>
+            <p data-i18n="c3p">Training in cyber security analyst skills — threat detection, analysis and response — starting <b>15 July 2025</b> for <b>10 consecutive days</b>. The course is accredited by the <b>General Organization</b> (المؤسسة العامة), as stated in the registration letter.</p>
+            <div class="meta">
+              <span class="tag"><span class="mono">10 days</span></span>
+              <span class="tag gold" data-i18n="c3tag">Skills training</span>
+              <span class="tag"><span class="mono">Jul 2025</span></span>
+            </div>
+          </div>
+        </article>
+        <article class="cert rv d1">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 18V5.5M20 18H6.5"/></svg></div>
+          <div>
+            <h3 data-i18n="c4t">English Language — Starter Level</h3>
+            <div class="issuer">Learn English Academy</div>
+            <p data-i18n="c4p">I earned this at just <b>9 years old</b>: <b>24 lessons</b> over a <b>3-month</b> term (December 2021 – April 2022), passing every exam in <b>reading, listening, writing and conversation</b> with a score of <b>94%</b>. The academy is Texas-based, in Austin.</p>
+            <div class="meta">
+              <span class="tag"><span class="mono">94%</span></span>
+              <span class="tag gold" data-i18n="c4tag">At age 9</span>
+              <span class="tag"><span class="mono">24 lessons</span></span>
+              <span class="tag"><span class="mono">ID: 2746135</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="learning rv">
+        <span class="dot"></span>
+        <div>
+          <h3 data-i18n="learnTitle">And I am <span>not stopping here</span></h3>
+          <p data-i18n="learnP">I am <b>still taking courses</b> and developing myself in cyber security <b>continuously</b> — it is a field I am truly passionate about. Right now I am studying <b>Ethical Hacking</b>, training hands-on on <b>TryHackMe</b>, and preparing step by step for professional certifications such as <b>CompTIA Security+</b>. Every certificate above is a milestone, not a finish line.</p>
+          <div class="meta">
+            <span class="tag" data-i18n="learnTag1">Ethical Hacking — in progress</span>
+            <span class="tag gold"><span class="mono">TryHackMe · SOC</span></span>
+            <span class="tag" data-i18n="learnTag2">Next: CompTIA Security+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section id="vision">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="sec-num">04</span><h2 data-i18n="visionTitle">What I'm working towards</h2></div>
+      <p class="sec-sub rv d1" data-i18n="visionSub">A clear direction for what I build, and an honest look at where I still need to grow.</p>
+      <div class="vision-grid">
+        <article class="vision-card rv">
+          <div class="v-label" data-i18n="v1label">MY AMBITION</div>
+          <h3 data-i18n="v1t">Distinctive projects that are <span>useful to the world</span></h3>
+          <p data-i18n="v1p">I am trying to build <b>distinctive projects that genuinely benefit the world</b> — not projects made just to be shown, but ideas that solve a real problem and help protect people and their data. That is the standard I want everything I build to reach, and I am building my foundation now so I can get there properly.</p>
+          <div class="meta">
+            <span class="tag" data-i18n="v1tag1">Real impact</span>
+            <span class="tag gold" data-i18n="v1tag2">Protecting people</span>
+          </div>
+        </article>
+        <article class="vision-card weak rv d1">
+          <div class="v-label" data-i18n="v2label">AN HONEST POINT</div>
+          <h3 data-i18n="v2t">My weakness, <span>honestly</span></h3>
+          <p data-i18n="v2p">So far, my learning is <b>general across the specialisations</b>: I have a broad foundation, but I have <b>not yet gone deep in one specific specialisation</b>. I know this point about myself, and I am working on it — building the base first, then deepening step by step until I master a specialisation properly.</p>
+          <div class="meta">
+            <span class="tag gold" data-i18n="v2tag1">Broad foundation</span>
+            <span class="tag" data-i18n="v2tag2">Deepening step by step</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="sec-num">05</span><h2 data-i18n="journeyTitle">My journey now</h2></div>
+      <p class="sec-sub rv d1" data-i18n="journeySub">Where I stand today, and the steps I am actually taking — no promises, just work in progress, driven by real passion for this field.</p>
+      <div class="journey">
+        <div class="step rv">
+          <span class="n">01</span>
+          <h3><span data-i18n="j1t">Ethical Hacking course</span><span class="en">RAQYAN · IN PROGRESS</span></h3>
+          <p data-i18n="j1p">Studying ethical hacking in a structured way: the secure software development life cycle <b>SSDLC</b>, and how security is built into a product from day one — not bolted on at the end.</p>
+        </div>
+        <div class="step rv d1">
+          <span class="n">02</span>
+          <h3><span data-i18n="j2t">Training on TryHackMe</span><span class="en">HANDS-ON LABS</span></h3>
+          <p data-i18n="j2p">Solving challenges and practical labs continuously; my next step is the <b>SOC Level 1</b> path, to learn log analysis, alert monitoring and triage.</p>
+        </div>
+        <div class="step rv d2">
+          <span class="n">03</span>
+          <h3><span data-i18n="j3t">Building the technical base</span><span class="en">NETWORKING · LINUX · PYTHON</span></h3>
+          <p data-i18n="j3p">Strengthening my foundation in <b>networking, Linux and Python</b> — the ground every security specialisation stands on — and applying it through tools I write myself.</p>
+        </div>
+        <div class="step rv d3">
+          <span class="n">04</span>
+          <h3><span data-i18n="j4t">Next goal: Security+</span><span class="en">COMPTIA · NEXT GOAL</span></h3>
+          <p data-i18n="j4p">Preparing at my own pace for <b>CompTIA Security+</b> as my first accredited professional certification, on the road to my first internship opportunity in the field.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card rv">
+        <h2 data-i18n="contactTitle">Want to connect or learn <span>together</span>?</h2>
+        <p data-i18n="contactP">I am happy to connect with people interested in cyber security and to exchange experience and challenges. You will find me on LinkedIn and GitHub — where I share my progress as it happens.</p>
+        <div class="btns">
+          <a class="btn btn-mint" href="https://www.linkedin.com/in/manna-nasser-817439231" target="_blank" rel="noopener"><span data-i18n="contactBtn1">Connect on LinkedIn</span> <span class="arr" data-i18n="arrow">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Cipher-0CZ" target="_blank" rel="noopener" data-i18n="contactBtn2">See my work on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="footText">Manna Nasser Al-Ashi — a student passionate about cyber security, still learning every day</span>
+    <span class="mono">learn. practice. protect_</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------------- i18n ---------------- */
+  var I18N = {
+    en: {
+      _title: "Manna Nasser — Personal Page",
+      _btn: "العربية", _btnLabel: "التبديل إلى العربية",
+      brandName: "Manna Nasser", brandSub: "مناع ناصر",
+      navAbout: "About", navSkills: "Skills", navCerts: "Certificates",
+      navVision: "Vision", navJourney: "Journey", navContact: "Contact me",
+      arrow: "→",
+      heroTitle: "Hi, I’m <span class=\"accent\">Manna Nasser</span> Al-Ashi.",
+      heroLede: "A <b>high-school student</b> passionate about <b>cyber security</b>. I learn how systems are protected and build my path step by step — through virtual labs, <b>TryHackMe</b> challenges, and tools I write myself in <b>Python</b>, with the right mindset before any tool. I am still taking courses and developing myself in this field, continuously.",
+      heroBtn1: "Get to know me", heroBtn2: "My LinkedIn profile",
+      pcName: "Manna Nasser Al-Ashi",
+      pcStatus: "Currently learning: Ethical Hacking + the SOC path on TryHackMe — always enrolled, always improving",
+      stat1: "Certificates &amp; courses completed",
+      stat2: "Hours in the Cyber Security Diploma",
+      stat3: "Linux systems I work on",
+      stat4: "My English score — earned at just 9 years old",
+      aboutTitle: "About me",
+      aboutSub: "A high-school student who started early, building his foundation in cyber security through hands-on learning — not just watching.",
+      aboutHead: "I don't start with tools.<br>I start with the <span>right mindset</span>:<br>understand, try, then protect.",
+      aboutP1: "My interest in cyber security began with a simple question: <b>how are systems hacked, and how are they protected?</b> Since then I have been learning in a structured way — courses and certificates, virtual labs on <b>Linux Mint, Kali and Fedora</b>, and hands-on challenges on <b>TryHackMe</b> that I genuinely enjoy.",
+      aboutP2: "I am currently studying <b>Ethical Hacking</b> and developing myself in networking, Python and penetration testing. I am <b>still taking courses and improving continuously</b> — this field is my passion, and my next goal is a strong foundation that leads to professional certifications like <b>CompTIA Security+</b> and a real career path in the field.",
+      fact1k: "Education", fact1v: "First year of high school (common year, tracks system) — Al-Laith bin Saad School",
+      fact2k: "Focus", fact2v: "Information security, network security, cryptography, penetration testing",
+      fact3k: "Lab setup", fact3v: "<span class=\"mono\">Kali Linux · Linux Mint · Fedora</span> (virtual machines)",
+      fact4k: "Languages", fact4v: "Arabic (native) · English — scored <b>94%</b> in my English course at just <b>9 years old</b>, and still improving",
+      skillsTitle: "My skills",
+      skillsSub: "My honest self-assessment today — every skill is being worked on to rise. Scale of 4.",
+      level: "Current level",
+      sk1t: "Information Security", sk1s: "CORE FOUNDATION",
+      sk1p: "Protection fundamentals, risk management, and how secure systems are built from the first step.",
+      sk2t: "Cryptography", sk2s: "DATA PROTECTION",
+      sk2p: "How data is encrypted and protected in transit, and why unencrypted systems break.",
+      sk3t: "Network Security", sk3s: "NETWORKS &amp; TRAFFIC",
+      sk3p: "Understanding network traffic, proxies and VPNs, and how requests are intercepted and monitored.",
+      sk4t: "Python", sk4s: "AUTOMATION &amp; TOOLING",
+      sk4p: "I write my own tools, like a local network scanner I built to learn how tools work from the inside.",
+      sk5t: "Penetration Testing", sk5s: "ETHICAL HACKING · IN TRAINING",
+      sk5p: "Studying it now in an Ethical Hacking course, practising only in safe, authorised environments.",
+      sk6t: "Linux &amp; Labs", sk6s: "LINUX · TRYHACKME",
+      sk6p: "I work on Kali, Mint and Fedora as virtual machines, and solve TryHackMe challenges continuously.",
+      sk6m: "Continuous hands-on practice",
+      certsTitle: "Certificates &amp; courses",
+      certsSub: "What I have earned so far, with their accreditations — and the list keeps growing, because I am still taking courses and developing myself in this field without stopping.",
+      accredLbl: "Accreditations", certTag: "Certificate",
+      c1t: "Cyber Security Diploma",
+      c1p: "A complete <b>39-hour</b> diploma programme in cyber security, held from <b>26 December 2025 to 25 February 2026</b>. I completed the programme and <b>successfully passed the certification assessment</b>.",
+      c1tag: "Diploma certificate",
+      c1a: "The training programme is certified by <b>The CPD Certification Service (UK)</b>, and the certificate carries the <b>ISO 21001:2018</b> and <b>IFTDO</b> marks.",
+      c2t: "Cyber Security Course",
+      c2p: "Awarded on <b>10 October 2025</b> upon the recommendation and approval of the university president, with the university seal affixed in <b>Delaware State</b> — a foundation course in cyber security concepts and applications.",
+      c3t: "CompTIA CySA+ Analyst Skills Training",
+      c3i: "EduMeter — Learning Measurement Center for Training &amp; Consulting",
+      c3p: "Training in cyber security analyst skills — threat detection, analysis and response — starting <b>15 July 2025</b> for <b>10 consecutive days</b>. The course is accredited by the <b>General Organization</b> (المؤسسة العامة), as stated in the registration letter.",
+      c3tag: "Skills training",
+      c4t: "English Language — Starter Level",
+      c4p: "I earned this at just <b>9 years old</b>: <b>24 lessons</b> over a <b>3-month</b> term (December 2021 – April 2022), passing every exam in <b>reading, listening, writing and conversation</b> with a score of <b>94%</b>. The academy is Texas-based, in Austin.",
+      c4tag: "At age 9",
+      learnTitle: "And I am <span>not stopping here</span>",
+      learnP: "I am <b>still taking courses</b> and developing myself in cyber security <b>continuously</b> — it is a field I am truly passionate about. Right now I am studying <b>Ethical Hacking</b>, training hands-on on <b>TryHackMe</b>, and preparing step by step for professional certifications such as <b>CompTIA Security+</b>. Every certificate above is a milestone, not a finish line.",
+      learnTag1: "Ethical Hacking — in progress",
+      learnTag2: "Next: CompTIA Security+",
+      visionTitle: "What I'm working towards",
+      visionSub: "A clear direction for what I build, and an honest look at where I still need to grow.",
+      v1label: "MY AMBITION",
+      v1t: "Distinctive projects that are <span>useful to the world</span>",
+      v1p: "I am trying to build <b>distinctive projects that genuinely benefit the world</b> — not projects made just to be shown, but ideas that solve a real problem and help protect people and their data. That is the standard I want everything I build to reach, and I am building my foundation now so I can get there properly.",
+      v1tag1: "Real impact", v1tag2: "Protecting people",
+      v2label: "AN HONEST POINT",
+      v2t: "My weakness, <span>honestly</span>",
+      v2p: "So far, my learning is <b>general across the specialisations</b>: I have a broad foundation, but I have <b>not yet gone deep in one specific specialisation</b>. I know this point about myself, and I am working on it — building the base first, then deepening step by step until I master a specialisation properly.",
+      v2tag1: "Broad foundation", v2tag2: "Deepening step by step",
+      journeyTitle: "My journey now",
+      journeySub: "Where I stand today, and the steps I am actually taking — no promises, just work in progress, driven by real passion for this field.",
+      j1t: "Ethical Hacking course",
+      j1p: "Studying ethical hacking in a structured way: the secure software development life cycle <b>SSDLC</b>, and how security is built into a product from day one — not bolted on at the end.",
+      j2t: "Training on TryHackMe",
+      j2p: "Solving challenges and practical labs continuously; my next step is the <b>SOC Level 1</b> path, to learn log analysis, alert monitoring and triage.",
+      j3t: "Building the technical base",
+      j3p: "Strengthening my foundation in <b>networking, Linux and Python</b> — the ground every security specialisation stands on — and applying it through tools I write myself.",
+      j4t: "Next goal: Security+",
+      j4p: "Preparing at my own pace for <b>CompTIA Security+</b> as my first accredited professional certification, on the road to my first internship opportunity in the field.",
+      contactTitle: "Want to connect or learn <span>together</span>?",
+      contactP: "I am happy to connect with people interested in cyber security and to exchange experience and challenges. You will find me on LinkedIn and GitHub — where I share my progress as it happens.",
+      contactBtn1: "Connect on LinkedIn",
+      contactBtn2: "See my work on GitHub",
+      footText: "Manna Nasser Al-Ashi — a student passionate about cyber security, still learning every day"
+    },
+    ar: {
+      _title: "مناع ناصر — صفحة شخصية",
+      _btn: "English", _btnLabel: "Switch to English",
+      brandName: "مناع ناصر", brandSub: "MANNA NASSER",
+      navAbout: "عني", navSkills: "مهاراتي", navCerts: "شهاداتي",
+      navVision: "رؤيتي", navJourney: "رحلتي", navContact: "تواصل معي",
+      arrow: "←",
+      heroTitle: "مرحبًا، أنا <span class=\"accent\">مناع ناصر</span> العشي.",
+      heroLede: "طالب في <b>المرحلة الثانوية</b> شغوف بـ<b>الأمن السيبراني</b>. أتعلّم كيف تُحمى الأنظمة وأبني طريقي خطوة بخطوة — عبر مختبرات افتراضية، وتحديات <b>TryHackMe</b>، وأدوات أكتبها بنفسي بـ<b>Python</b>، وبعقلية صحيحة قبل أي أداة. وما زلت آخذ الدورات وأطوّر نفسي في المجال باستمرار.",
+      heroBtn1: "تعرّف عليّ أكثر", heroBtn2: "حسابي في LinkedIn",
+      pcName: "مناع ناصر العشي",
+      pcStatus: "أتعلّم حاليًا: Ethical Hacking + مسار SOC على TryHackMe — دائمًا في دورة، ودائمًا أتطوّر",
+      stat1: "شهادات ودورات منجزة",
+      stat2: "ساعة في دبلوم الأمن السيبراني",
+      stat3: "أنظمة لينكس أشتغل عليها",
+      stat4: "نتيجتي في الإنجليزية — حققتها بعمر 9 سنوات فقط",
+      aboutTitle: "عني",
+      aboutSub: "طالب ثانوي بدأ مبكرًا، ويبني أساسه في الأمن السيبراني بالتعلّم العملي لا بالمشاهدة فقط.",
+      aboutHead: "لا أبدأ بالأدوات،<br>أبدأ بـ<span>العقلية الصحيحة</span>:<br>افهم، جرّب، ثم احمِ.",
+      aboutP1: "بدأ اهتمامي بالأمن السيبراني من سؤال بسيط: <b>كيف تُخترق الأنظمة، وكيف تُحمى؟</b> ومن يومها وأنا أتعلّم بشكل منظم — دورات وشهادات، مختبرات افتراضية على <b>Linux Mint وKali وFedora</b>، وتحديات عملية على <b>TryHackMe</b> أستمتع بها فعلًا.",
+      aboutP2: "أدرس حاليًا <b>Ethical Hacking</b> وأطوّر نفسي في الشبكات وPython واختبار الاختراق، و<b>ما زلت آخذ الدورات وأتطوّر باستمرار</b> — فالمجال شغفي الحقيقي، وهدفي القادم أساس قوي يؤهلني لشهادات احترافية مثل <b>CompTIA Security+</b> ولمسار مهني حقيقي في المجال.",
+      fact1k: "الدراسة", fact1v: "أول ثانوي مسارات — السنة الأولى المشتركة، مدرسة الليث بن سعد",
+      fact2k: "التركيز", fact2v: "أمن المعلومات، أمن الشبكات، التشفير، اختبار الاختراق",
+      fact3k: "بيئة العمل", fact3v: "<span class=\"mono\">Kali Linux · Linux Mint · Fedora</span> (أجهزة افتراضية)",
+      fact4k: "اللغات", fact4v: "العربية (الأم) · الإنجليزية — حققت <b>94%</b> في دورة اللغة الإنجليزية بعمر <b>9 سنوات</b> فقط، وما زلت أطوّرها",
+      skillsTitle: "مهاراتي",
+      skillsSub: "تقييمي الصادق لنفسي اليوم — كل مهارة أشتغل عليها لترتفع، والمقياس من 4.",
+      level: "المستوى الحالي",
+      sk1t: "أمن المعلومات", sk1s: "INFORMATION SECURITY",
+      sk1p: "أساسيات الحماية، إدارة المخاطر، وكيف تُبنى الأنظمة الآمنة من أول خطوة.",
+      sk2t: "التشفير", sk2s: "CRYPTOGRAPHY",
+      sk2p: "كيف تُشفَّر البيانات وتُحمى أثناء انتقالها، ولماذا تنكسر الأنظمة غير المشفرة.",
+      sk3t: "أمن الشبكات", sk3s: "NETWORK SECURITY",
+      sk3p: "فهم حركة الشبكة، البروكسي وVPN، وكيف تُعترض الطلبات وتُراقب.",
+      sk4t: "بايثون", sk4s: "PYTHON",
+      sk4p: "أكتب أدواتي الخاصة، مثل ماسح شبكات محلي بنيته بنفسي لأتعلّم كيف تعمل الأدوات من الداخل.",
+      sk5t: "اختبار الاختراق", sk5s: "PENETRATION TESTING",
+      sk5p: "أدرسه الآن في دورة Ethical Hacking، وأتدرّب على بيئات آمنة ومصرّح بها فقط.",
+      sk6t: "لينكس والمختبرات", sk6s: "LINUX · TRYHACKME",
+      sk6p: "أشتغل على Kali وMint وFedora كأجهزة افتراضية، وأحل تحديات TryHackMe باستمرار.",
+      sk6m: "ممارسة مستمرة في المختبرات",
+      certsTitle: "شهاداتي ودوراتي",
+      certsSub: "ما أنجزته حتى الآن مع اعتمادات كل شهادة — والقائمة تكبر، لأني ما زلت آخذ الدورات وأطوّر نفسي في المجال دون توقف.",
+      accredLbl: "الاعتمادات", certTag: "شهادة",
+      c1t: "دبلوم الأمن السيبراني",
+      c1p: "برنامج دبلوم متكامل في الأمن السيبراني مدته <b>39 ساعة</b>، أُقيم من <b>26 ديسمبر 2025 إلى 25 فبراير 2026</b>. أكملت البرنامج و<b>اجتزت تقييم الشهادة بنجاح</b>.",
+      c1tag: "شهادة دبلوم",
+      c1a: "البرنامج التدريبي معتمد من <b>The CPD Certification Service</b> في بريطانيا، وتحمل الشهادة علامتي <b>ISO 21001:2018</b> و<b>IFTDO</b>.",
+      c2t: "دورة الأمن السيبراني",
+      c2p: "مُنحت بتاريخ <b>10 أكتوبر 2025</b> بناءً على توصية رئيس الجامعة واعتماده، وخُتمت بختم الجامعة في <b>ولاية ديلاوير</b> — دورة تأسيسية في مفاهيم الأمن السيبراني وتطبيقاته.",
+      c3t: "تدريب مهارات محلل الأمن السيبراني CompTIA CySA+",
+      c3i: "EduMeter — مركز مقياس التعلّم للتدريب والاستشارات",
+      c3p: "تدريب على مهارات محلل الأمن السيبراني: رصد التهديدات وتحليلها والاستجابة لها، بدأ في <b>15 يوليو 2025</b> لمدة <b>10 أيام متتالية</b>. والدورة معتمدة من <b>المؤسسة العامة</b> كما ورد في إفادة التسجيل.",
+      c3tag: "تدريب مهارات",
+      c4t: "اللغة الإنجليزية — المستوى التأسيسي",
+      c4p: "حققتها بعمر <b>9 سنوات</b> فقط: <b>24 درسًا</b> خلال فصل مدته <b>3 أشهر</b> (ديسمبر 2021 – أبريل 2022)، واجتزت جميع الاختبارات في <b>القراءة والاستماع والكتابة والمحادثة</b> بنسبة <b>94%</b>. والأكاديمية مقرها ولاية تكساس، في مدينة أوستن.",
+      c4tag: "بعمر 9 سنوات",
+      learnTitle: "ولن <span>أتوقف هنا</span>",
+      learnP: "ما زلت <b>آخذ الدورات</b> وأطوّر نفسي في الأمن السيبراني <b>بشكل مستمر</b> — فهو مجال شغوف فيه فعلًا. أدرس حاليًا <b>Ethical Hacking</b>، وأتدرّب عمليًا على <b>TryHackMe</b>، وأستعد خطوة بخطوة لشهادات احترافية مثل <b>CompTIA Security+</b>. كل شهادة أعلاه محطة في الطريق، لا خط نهاية.",
+      learnTag1: "Ethical Hacking — جارٍ الآن",
+      learnTag2: "التالي: CompTIA Security+",
+      visionTitle: "ما أعمل من أجله",
+      visionSub: "اتجاه واضح لما أبنيه، ونظرة صادقة إلى ما ما زلت أحتاج أن أطوّره في نفسي.",
+      v1label: "طموحي",
+      v1t: "مشاريع مميزة <span>مفيدة للعالم</span>",
+      v1p: "أحاول أن أصنع <b>مشاريع مميزة مفيدة للعالم فعلًا</b> — لا مشاريع للعرض فقط، بل أفكار تحل مشكلة حقيقية وتساعد على حماية الناس وبياناتهم. هذا هو المستوى الذي أريد أن يصل إليه كل ما أبنيه، وأنا أبني أساسي الآن لأصل إليه كما يجب.",
+      v1tag1: "أثر حقيقي", v1tag2: "حماية الناس",
+      v2label: "نقطة بصراحة",
+      v2t: "نقطة ضعفي <span>بصراحة</span>",
+      v2p: "تعلّمي حتى الآن <b>عام في التخصصات</b>: عندي أساس واسع، لكني <b>لم أتعمق بعد في تخصص واحد بعينه</b>. أعرف هذه النقطة في نفسي وأعمل عليها — أبني الأساس أولًا، ثم أتعمق خطوة بخطوة حتى أتقن تخصصًا كما يجب.",
+      v2tag1: "أساس واسع", v2tag2: "تعمّق خطوة بخطوة",
+      journeyTitle: "رحلتي الآن",
+      journeySub: "أين أقف اليوم، وما الخطوات التي أمشيها فعلًا — لا وعود، بل عمل جارٍ يدفعه شغف حقيقي بالمجال.",
+      j1t: "دورة Ethical Hacking",
+      j1p: "أدرس الاختراق الأخلاقي بشكل منظم: دورة حياة تطوير البرمجيات الآمنة <b>SSDLC</b>، وكيف يُبنى الأمان داخل المنتج من أول يوم لا في النهاية.",
+      j2t: "التدرب على TryHackMe",
+      j2p: "أحل التحديات والمختبرات العملية باستمرار، وخطوتي التالية مسار <b>SOC Level 1</b> لأتعلّم تحليل السجلات ورصد التنبيهات والتعامل معها.",
+      j3t: "بناء الأساس التقني",
+      j3p: "أقوّي قاعدتي في <b>الشبكات ولينكس وPython</b> لأنها الأرضية التي يقف عليها كل تخصص أمني، وأطبّقها بأدوات أكتبها بنفسي.",
+      j4t: "الهدف القادم: Security+",
+      j4p: "أستعد على مهل لشهادة <b>CompTIA Security+</b> كأول شهادة احترافية معتمدة في طريقي نحو أول فرصة تدريب في المجال.",
+      contactTitle: "تبغى نتواصل أو نتعلّم <span>معًا</span>؟",
+      contactP: "يسعدني التواصل مع المهتمين بالأمن السيبراني، وتبادل الخبرات والتحديات. تجدني على LinkedIn وGitHub — وهناك أنشر تقدّمي أولًا بأول.",
+      contactBtn1: "تواصل عبر LinkedIn",
+      contactBtn2: "شاهد أعمالي على GitHub",
+      footText: "مناع ناصر العشي — طالب شغوف بالأمن السيبراني، يتعلّم كل يوم"
+    }
+  };
+
+  var lang = "en";
+  var langBtn = document.getElementById("langBtn");
+  var langBtnText = document.getElementById("langBtnText");
+  function setLang(next){
+    lang = next;
+    var dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+    document.title = dict._title;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    langBtnText.textContent = dict._btn;
+    langBtn.setAttribute("aria-label", dict._btnLabel);
+  }
+  langBtn.addEventListener("click", function(){
+    setLang(lang === "en" ? "ar" : "en");
+  });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* scroll progress */
+  var prog = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* reveal on scroll + bars + counters */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (reduced) { el.textContent = target; return; }
+    var start = null, dur = 1400;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function reveal(el){
+    if (el.classList.contains("in")) return;
+    el.classList.add("in");
+    el.querySelectorAll(".bar i").forEach(function(b){
+      b.style.width = b.getAttribute("data-w") + "%";
+    });
+    el.querySelectorAll("[data-count]").forEach(animateCount);
+  }
+  var pending = Array.prototype.slice.call(document.querySelectorAll(".rv:not(.in)"));
+  function checkPending(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    pending = pending.filter(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > 0) { reveal(el); return false; }
+      return true;
+    });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        reveal(e.target);
+        io.unobserve(e.target);
+      });
+    }, {threshold: 0.05, rootMargin: "0px 0px -4% 0px"});
+    pending.forEach(function(el){ io.observe(el); });
+  }
+  window.addEventListener("scroll", checkPending, {passive:true});
+  window.addEventListener("resize", checkPending);
+  checkPending();
+
+  /* active nav link */
+  var links = document.querySelectorAll("#mainNav a");
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
+  var so = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && map[e.target.id]) {
+        links.forEach(function(a){ a.classList.remove("active"); });
+        map[e.target.id].classList.add("active");
+      }
+    });
+  }, {rootMargin: "-38% 0px -55% 0px"});
+  ["about","skills","certs","vision","journey"].forEach(function(id){
+    var s = document.getElementById(id);
+    if (s) so.observe(s);
+  });
+
+  /* terminal typing */
+  var term = document.getElementById("term");
+  var lines = [
+    '<span class="p">manna@kali</span>:<span class="g">~</span>$ whoami',
+    'manna_nasser — high school student',
+    '<span class="p">manna@kali</span>:<span class="g">~</span>$ cat focus.txt',
+    'information security · networks · python',
+    '<span class="p">manna@kali</span>:<span class="g">~</span>$ ./status --now',
+    '<span class="c">[</span> learning: ethical_hacking <span class="c">]</span>',
+    '<span class="p">manna@kali</span>:<span class="g">~</span>$ <span class="cursor"></span>'
+  ];
+  if (reduced) {
+    term.innerHTML = lines.join("<br>");
+  } else {
+    var li = 0;
+    function typeLine(){
+      if (li >= lines.length) return;
+      var div = document.createElement("div");
+      div.innerHTML = lines[li];
+      div.style.opacity = "0";
+      div.style.transform = "translateY(6px)";
+      div.style.transition = "opacity .45s, transform .45s";
+      term.appendChild(div);
+      requestAnimationFrame(function(){
+        div.style.opacity = "1";
+        div.style.transform = "none";
+      });
+      li++;
+      setTimeout(typeLine, li === 1 ? 650 : 520);
+    }
+    setTimeout(typeLine, 500);
+  }
+
+  /* hero spotlight + card tilt (pointer devices only) */
+  var hero = document.getElementById("hero");
+  var spot = document.getElementById("spot");
+  var card = document.getElementById("profileCard");
+  if (window.matchMedia("(pointer: fine)").matches && !reduced) {
+    hero.addEventListener("mousemove", function(ev){
+      var r = hero.getBoundingClientRect();
+      spot.style.left = (ev.clientX - r.left) + "px";
+      spot.style.top = (ev.clientY - r.top) + "px";
+      spot.style.opacity = "1";
+    });
+    hero.addEventListener("mouseleave", function(){ spot.style.opacity = "0"; });
+    card.addEventListener("mousemove", function(ev){
+      var r = card.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - 0.5;
+      var y = (ev.clientY - r.top) / r.height - 0.5;
+      card.style.transform = "perspective(900px) rotateY(" + (x * -6) + "deg) rotateX(" + (y * 6) + "deg) translateY(-4px)";
+    });
+    card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+  }
+})();
+</script>
+</body>
+</html>
